@@ -148,3 +148,4 @@ licences: Fetch.ai's uAgents and uagents-core are under the Apache License
 Python standard library is under its own (PSF) terms; the Rust core uses
 the Rust standard library only, under its own terms.
 Profile refreshed December 2026.
+Housekeeping note 2: README tidy-up, December 2026.
