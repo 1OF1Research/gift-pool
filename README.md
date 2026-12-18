@@ -31,6 +31,18 @@ Eve -> Fay
 Fay -> Eve
 ```
 
+## Live
+
+The agent runs on Agentverse as Blank Agent, handle @blank-agent-976,
+address `agent1q2mdrtnnm28a8tcxjucege8524gh82qpdw0mz7p7l3es2w6s498y65kt8np`.
+Talk to it on ASI:One:
+https://asi1.ai/ai/agent1q2mdrtnnm28a8tcxjucege8524gh82qpdw0mz7p7l3es2w6s498y65kt8np
+
+Live test, 2026-12-18: a timed ASI:One conversation in the format above,
+with the platform's @mention left in place, drew correctly from the 140
+assignments for seed winter-2026 (the draw shown above), and the reply
+arrived inside the minute.
+
 ## Why the draw is actually fair
 
 Shuffling and retrying, or shuffling and repairing the clashes, are the
@@ -64,7 +76,8 @@ the reply is the draw itself.
   (for example the event date) and draw once.
 - A 20-person pool with no exclusions measured 2.22 seconds on an idle
   4-core box, and the same family of draws has taken over 11 seconds on a
-  busy VM; hosted speed is unmeasured, so no live response-time claim is
+  busy VM; one live round trip is proven (see Live above: the reply
+  arrived inside the minute), and no finer hosted response-time claim is
   made here. The hosted handler answers off the event loop inside a
   15-second guard. Only one large exact count (17 or more people) runs at a
   time, because concurrent counts measured far worse than serial; a large
