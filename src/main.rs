@@ -212,6 +212,23 @@ impl Pool {
     }
 }
 
+/// ASI:One prepends an @mention of the agent's own address to every
+/// message it delivers (live test 2026-12-17 ~23:49Z: the mention and
+/// the message arrived as one text, and parse read the joined first
+/// line as a name longer than 80 characters). The mention is
+/// addressing, not a person: drop one leading "@token" plus the
+/// whitespace after it. Only at the very start of the message -- a "@"
+/// anywhere else keeps the existing behaviour. Mirrors the Python agent.
+fn strip_leading_mention(text: &str) -> &str {
+    match text.strip_prefix('@') {
+        Some(rest) => match rest.find(char::is_whitespace) {
+            Some(i) => rest[i..].trim_start(),
+            None => "",
+        },
+        None => text,
+    }
+}
+
 /// Text form, one person per line; `!` starts exclusions, comma separated.
 /// An optional first line `seed: anything` sets the replay seed.
 pub fn parse(text: &str) -> Result<(String, Pool), PoolError> {
@@ -227,6 +244,9 @@ pub fn parse(text: &str) -> Result<(String, Pool), PoolError> {
         || unicode::is_format(c) || matches!(c, '\u{34f}' | '\u{2028}' | '\u{2029}')) {
         return Err(PoolError::Invalid("that message holds a control or direction character; send plain text".into()));
     }
+    // The platform's leading @mention comes off before any grammar
+    // processing; the bounds above still read the message as delivered.
+    let text = strip_leading_mention(text);
     // One entry grammar in both languages: newlines (any ending) or
     // semicolons, so the venue's one-line example prompt draws too.
     let text = text.replace("\r\n", "\n").replace('\r', "\n").replace(';', "\n");
