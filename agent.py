@@ -197,6 +197,22 @@ class Pool:
         return dp[0], out
 
 
+def _strip_leading_mention(text):
+    # ASI:One prepends an @mention of this agent's own address to every
+    # message it delivers (live test 2026-12-17 ~23:49Z: the agent
+    # received the mention and the message as one text, and parse read
+    # the joined first line as a name longer than 80 characters). The
+    # mention is addressing, not a person: drop one leading "@token"
+    # plus the whitespace after it. Only at the very start of the
+    # message -- a "@" anywhere else keeps the existing behaviour.
+    if text.startswith("@"):
+        parts = text.split(None, 1)
+        if len(parts) == 1:
+            return ""
+        return parts[1]
+    return text
+
+
 def parse(text):
     # Bounded, printable input only: a chat paste is untrusted, and the
     # reply echoes names and seed. Same bounds as the Rust core.
@@ -209,6 +225,9 @@ def parse(text):
         if (ord(c) < 32 and c not in "\n\r\t") or 127 <= ord(c) <= 159 \
                 or unicodedata.category(c) == "Cf" or c in "\u034f\u2028\u2029":
             raise PoolError("that message holds a control or direction character; send plain text")
+    # The platform's leading @mention comes off before any grammar
+    # processing; the bounds above still read the message as delivered.
+    text = _strip_leading_mention(text)
     # One entry grammar in both languages: newlines (any ending) or
     # semicolons, so the venue's one-line example prompt draws too.
     text = text.replace("\r\n", "\n").replace("\r", "\n").replace(";", "\n")
@@ -281,6 +300,11 @@ HELP = (
 
 def answer(text, count_wait_seconds=None):
     if not text or text.strip().lower() in ("help", "hi", "hello", "?"):
+        return HELP
+    if not _strip_leading_mention(text).strip() and text.startswith("@"):
+        # The message was only the platform's @mention, with nothing
+        # after it: that is addressing, not a pool -- help text, and
+        # never a claimed draw.
         return HELP
     try:
         seed, pool = parse(text)
