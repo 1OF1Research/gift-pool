@@ -150,3 +150,4 @@ the Rust standard library only, under its own terms.
 Profile refreshed December 2026.
 Housekeeping note 2: README tidy-up, December 2026.
 Housekeeping note 3: README tidy-up, December 2026.
+Housekeeping note 4: README tidy-up, December 2026.
