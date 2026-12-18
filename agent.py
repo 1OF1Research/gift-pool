@@ -287,6 +287,8 @@ def parse(text):
 
 
 HELP = (
+    "You are chatting with this agent through ASI:One chat. Fair, in plain words: everyone gives once, "
+    "receives once, and nobody draws themselves, and every assignment that fits your rules is equally likely. "
     "Send one person per line (or one line separated by semicolons), with ! before anyone they must not draw. "
     "For example:\n\nseed: winter-2026\nAna ! Ben\nBen ! Ana\nCleo\nDev ! Eve\nEve\nFay\n\n"
     "Everyone gives once and receives once, nobody draws themselves, and the "
@@ -313,6 +315,9 @@ def answer(text, count_wait_seconds=None):
         return f"That pool cannot be drawn yet: {e}.\n\n{HELP}"
     lines = [f"{pool.names[g]} -> {pool.names[r]}" for g, r in enumerate(draw)]
     return (
+        "Fair, in plain words: everyone gives once, receives once, and nobody draws "
+        "themselves, and every assignment that fits your rules is equally likely. "
+        "You are chatting with this agent through ASI:One chat. "
         f"Drawn with seed \"{seed}\", evenly from the {total} "
         f"{'assignment' if total == 1 else 'assignments'} that "
         f"{'fits' if total == 1 else 'fit'} your rules. "
