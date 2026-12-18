@@ -152,3 +152,4 @@ Housekeeping note 2: README tidy-up, December 2026.
 Housekeeping note 3: README tidy-up, December 2026.
 Housekeeping note 4: README tidy-up, December 2026.
 Housekeeping note 5: README tidy-up, December 2026.
+Housekeeping note 6: README tidy-up, December 2026.
